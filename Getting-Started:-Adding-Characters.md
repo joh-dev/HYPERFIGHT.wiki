@@ -8,7 +8,7 @@ In the `global.gd` script:
 
 1. Add an entry for your character to the CHAR enum. _The entry MUST be before `random` and `locked`!_
     - Added the `goto10` entry
-2. Add an onready var for your character scene. You can do this step later if you haven't created it yet.
+2. Add an onready var for your character scene. You can do this step later if you haven't created the scene yet.
     - Added the `char_goto10` onready var, which equals `preload("res://scenes/char/goto10.tscn")`
 3. Add your CHAR enum entry as a case in the `get_char_instance()` function, returning an instance of your character scene. You can do this step later if you haven't created the character scene yet.
     - Added the `CHAR.goto10` case to `get_char_instance()`, returning `char_goto10.instance()`
@@ -21,7 +21,7 @@ In the `global.gd` script:
 7. **OPTIONAL:** Add your CHAR enum entry as a case in the `get_char_stage()` function, returning the STAGE enum entry you want to be associated with your character in Arcade Mode. (defaults to Afternoon Dojo if an entry for your character isn't found)
     - Added the `CHAR.goto10` case to `get_char_stage()`, returning `STAGE.dojo`
 
-# Adding a portrait to the Character Select screen
+# Adding a portrait to the character select screen
 
 1. Open the `screen/charselect.tscn` scene. Duplicate one of the existing portraits and rename it whatever you wish. Reposition it to where you want it to be.
     - Duplicated a portrait, renamed it `portrait_goto10`, and positioned it below Reaper Angel's portrait
@@ -38,3 +38,14 @@ In the `global.gd` script:
 
 - Open the `ui/select/char/portrait.tscn` scene. Select `char_anim_player` and add an animation for `(char debug name)`, replacing _(char debug name)_ with the debug name of your character. This will be your character's portrait art. It is advised to put the portrait art in the `graphics/ui/select/char/portrait` folder, as the others are located there.
     - Opened the `ui/select/char/portrait.tscn` scene and added a `goto10` animation to `char_anim_player` by duplicating the `goto` animation
+
+# Creating the character scene
+
+1. You can either duplicate an existing character scene (may be easier) or create a new scene. A character scene requires the following child nodes: a Sprite node named `Sprite`, an AnimationPlayer node named `AnimationPlayer`, a Hitbox node named `hurtbox`, and two AudioStreamPlayer nodes named `AudioStreamPlayer` and `dash_player`. It is advised to save the character scene in the `scenes/char` folder, as the others are located there.
+    - Duplicated the `scenes/char/goto.tscn` scene to create `scenes/char/goto10.tscn`
+2. Add any Hitbox nodes you need as children of your character scene. It is recommended to have a Hitbox node for each melee attack. If an attack has multiple hitboxes, add as many ChildHitbox nodes as you need as children of its Hitbox node. When the Hitbox node is processed by the collision system, it will count all its ChildHitbox nodes as part of the same hitbox.
+    - No work necessary, as `hitbox_attack_down` and `hitbox_child` already exist
+3. Add any necessary animations to `AnimationPlayer`. You should have, at the very least, `idle`, `walk_forwards`, `walk_backwards`, `jump`, `fall`, `dead`, and `win` animations. Make sure these animations are looped unless you specifically don't want them to be. You can add normal, special, and super attack animations with any names you wish. For attack animations, you should be setting the Hitbox and ChildHitbox node properties throughout. You must set `monitoring` to true at some point during an animation for the Hitbox node to be counted during collision processing!
+    - In `AnimationPlayer`, removed the existing `special` animation and duplicated the `attack_down` animation as the new `special` animation
+4. Attach a new script for your character scene. It is advised to put the script in the `scripts/char/character` folder, as the others are located there. The script should extend the base character script by including `extends Character` at the top. I won't explain how to write the script in detail, but it should at the very least override the base `attack()`, `special()`, `super()`, and `process_attack()` functions. Looking at the base `scripts/char/character.gd` and the specific character scripts will be very helpful when writing your own.
+    - Duplicated the `scripts/char/character/goto.gd` script to create `scripts/char/character/goto10.gd`. Attached the script to the character scene and made edits to change the moveset
