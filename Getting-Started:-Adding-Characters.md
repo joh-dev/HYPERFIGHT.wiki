@@ -2,6 +2,8 @@ This is a basic guide to adding a new character to HYPERFIGHT.
 
 I'll be adding the v1.0 version of Shoto Goto as an example, which is basically the same character but with the Parry special replaced with Rising Fist. The sub-bullets show these example steps (sometimes duplicating things that already exist for Shoto Goto).
 
+**Note:** New characters added will automatically appear in Arcade Mode and have their own record time and unlockable color 4.
+
 # First steps
 
 In the `scripts/global.gd` script:
