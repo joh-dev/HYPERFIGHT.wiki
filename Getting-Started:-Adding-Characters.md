@@ -39,7 +39,7 @@ In the `scripts/global.gd` script:
 
 ## Creating the character scene
 
-1. You can either duplicate an existing character scene (may be easier) or create a new scene. A character scene requires the following child nodes: a Sprite node named `Sprite`, an AnimationPlayer node named `AnimationPlayer`, a Hitbox node named `hurtbox`, and two AudioStreamPlayer nodes named `AudioStreamPlayer` and `dash_player`. It is advised to save the character scene in the `scenes/char` folder, as the others are located there.
+1. You can either duplicate an existing character scene (may be easier) or create a new scene. A character scene must have a Node2D node at the root, with the following child nodes: a Sprite node named `Sprite`, an AnimationPlayer node named `AnimationPlayer`, a Hitbox node named `hurtbox`, and two AudioStreamPlayer nodes named `AudioStreamPlayer` and `dash_player`. It is advised to save the character scene in the `scenes/char` folder, as the others are located there.
     - Duplicated the `scenes/char/goto.tscn` scene to create `scenes/char/goto10.tscn`
 2. Add any Hitbox nodes you need as children of your character scene. It is recommended to have a Hitbox node for each melee attack. If an attack has multiple hitboxes, add as many ChildHitbox nodes as you need as children of its Hitbox node. When the Hitbox node is processed by the collision system, it will count all its ChildHitbox nodes as part of the same hitbox. May be self-explanatory, but `hurtbox` will be your character's hurtbox.
     - No work necessary, as `hitbox_attack_down` and `hitbox_child` already exist
